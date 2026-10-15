@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:matus_flutter/dto/LoginResponse.dart';
 
 Future<List<dynamic>> fetchProductos() async {
   final response = await http.get(Uri.parse("https://fakestoreapi.com/products"));
@@ -41,4 +42,21 @@ Future<dynamic> login(String username, String password) async {
   }
 
   throw Exception("Usuario o contrasela incorrectos");
+}
+
+Future<Loginresponse> fetchLogin() async {
+  final response = await http.get(Uri(""));
+
+  try {
+    if (response.statusCode != 200){
+      throw Exception("Error al cargar usuarios");
+    }
+    return Loginresponse.fromJson(jsonDecode(response.body));
+  }
+  catch (e){
+    throw
+  }
+
+
+
 }
